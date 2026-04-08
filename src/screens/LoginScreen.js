@@ -4,7 +4,6 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -47,24 +46,32 @@ export default function LoginScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      className="flex-1 bg-white"
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <StatusBar style="dark" />
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
         keyboardShouldPersistTaps="handled"
+        className="px-7"
       >
-        <View style={styles.header}>
-          <Text style={styles.title}>Welcome Back</Text>
-          <Text style={styles.subtitle}>Sign in to continue</Text>
+        <View className="mb-9">
+          <Text className="text-3xl font-bold text-gray-900 mb-1">
+            Welcome Back
+          </Text>
+          <Text className="text-base text-gray-500">Sign in to continue</Text>
         </View>
 
-        <View style={styles.form}>
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Email</Text>
+        <View className="w-full">
+          {/* Email */}
+          <View className="mb-5">
+            <Text className="text-sm font-semibold text-gray-700 mb-2">
+              Email
+            </Text>
             <TextInput
-              style={[styles.input, errors.email && styles.inputError]}
+              className={`border rounded-xl px-4 py-3.5 text-base text-gray-900 bg-gray-50 ${
+                errors.email ? "border-red-500" : "border-gray-200"
+              }`}
               placeholder="you@example.com"
               placeholderTextColor="#999"
               value={email}
@@ -77,19 +84,20 @@ export default function LoginScreen() {
               autoCorrect={false}
             />
             {errors.email ? (
-              <Text style={styles.errorText}>{errors.email}</Text>
+              <Text className="text-red-500 text-xs mt-1">{errors.email}</Text>
             ) : null}
           </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Password</Text>
-            <View style={styles.passwordContainer}>
+          {/* Password */}
+          <View className="mb-5">
+            <Text className="text-sm font-semibold text-gray-700 mb-2">
+              Password
+            </Text>
+            <View className="relative">
               <TextInput
-                style={[
-                  styles.input,
-                  styles.passwordInput,
-                  errors.password && styles.inputError,
-                ]}
+                className={`border rounded-xl px-4 py-3.5 text-base text-gray-900 bg-gray-50 pr-16 ${
+                  errors.password ? "border-red-500" : "border-gray-200"
+                }`}
                 placeholder="Enter your password"
                 placeholderTextColor="#999"
                 value={password}
@@ -101,36 +109,49 @@ export default function LoginScreen() {
                 secureTextEntry={!showPassword}
               />
               <TouchableOpacity
-                style={styles.eyeButton}
+                className="absolute right-4 top-3.5"
                 onPress={() => setShowPassword(!showPassword)}
               >
-                <Text style={styles.eyeText}>
+                <Text className="text-sm font-semibold text-blue-500">
                   {showPassword ? "Hide" : "Show"}
                 </Text>
               </TouchableOpacity>
             </View>
             {errors.password ? (
-              <Text style={styles.errorText}>{errors.password}</Text>
+              <Text className="text-red-500 text-xs mt-1">
+                {errors.password}
+              </Text>
             ) : null}
           </View>
 
-          <TouchableOpacity style={styles.forgotButton}>
-            <Text style={styles.forgotText}>Forgot Password?</Text>
+          {/* Forgot Password */}
+          <TouchableOpacity className="self-end mb-7">
+            <Text className="text-sm font-medium text-blue-500">
+              Forgot Password?
+            </Text>
           </TouchableOpacity>
 
+          {/* Login Button */}
           <TouchableOpacity
-            style={[styles.loginButton, isDisabled && styles.loginButtonDisabled]}
+            className={`rounded-xl py-4 items-center mb-6 ${
+              isDisabled ? "bg-blue-300" : "bg-blue-500"
+            }`}
             onPress={handleLogin}
             disabled={isDisabled}
             activeOpacity={0.8}
           >
-            <Text style={styles.loginButtonText}>Log In</Text>
+            <Text className="text-white text-lg font-semibold">Log In</Text>
           </TouchableOpacity>
 
-          <View style={styles.signupRow}>
-            <Text style={styles.signupText}>Don't have an account? </Text>
+          {/* Sign Up */}
+          <View className="flex-row justify-center">
+            <Text className="text-sm text-gray-500">
+              Don't have an account?{" "}
+            </Text>
             <TouchableOpacity>
-              <Text style={styles.signupLink}>Sign Up</Text>
+              <Text className="text-sm font-semibold text-blue-500">
+                Sign Up
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -138,112 +159,3 @@ export default function LoginScreen() {
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-  },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: "center",
-    paddingHorizontal: 28,
-    paddingVertical: 40,
-  },
-  header: {
-    marginBottom: 36,
-  },
-  title: {
-    fontSize: 30,
-    fontWeight: "700",
-    color: "#1a1a1a",
-    marginBottom: 6,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: "#666",
-  },
-  form: {
-    width: "100%",
-  },
-  inputGroup: {
-    marginBottom: 20,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#333",
-    marginBottom: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: "#ddd",
-    borderRadius: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    fontSize: 16,
-    color: "#1a1a1a",
-    backgroundColor: "#fafafa",
-  },
-  inputError: {
-    borderColor: "#e74c3c",
-  },
-  passwordContainer: {
-    position: "relative",
-  },
-  passwordInput: {
-    paddingRight: 65,
-  },
-  eyeButton: {
-    position: "absolute",
-    right: 16,
-    top: 14,
-  },
-  eyeText: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#4A90D9",
-  },
-  errorText: {
-    color: "#e74c3c",
-    fontSize: 13,
-    marginTop: 5,
-  },
-  forgotButton: {
-    alignSelf: "flex-end",
-    marginBottom: 28,
-  },
-  forgotText: {
-    color: "#4A90D9",
-    fontSize: 14,
-    fontWeight: "500",
-  },
-  loginButton: {
-    backgroundColor: "#4A90D9",
-    borderRadius: 10,
-    paddingVertical: 16,
-    alignItems: "center",
-    marginBottom: 24,
-  },
-  loginButtonDisabled: {
-    backgroundColor: "#B0CDE9",
-  },
-  loginButtonText: {
-    color: "#fff",
-    fontSize: 17,
-    fontWeight: "600",
-  },
-  signupRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-  },
-  signupText: {
-    fontSize: 14,
-    color: "#666",
-  },
-  signupLink: {
-    fontSize: 14,
-    color: "#4A90D9",
-    fontWeight: "600",
-  },
-});

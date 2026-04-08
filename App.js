@@ -1,3 +1,4 @@
+import "./global.css";
 import LoginScreen from "./src/screens/LoginScreen";
 
 export default function App() {
