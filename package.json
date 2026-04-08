@@ -9,6 +9,7 @@
     "clear": "expo start -c"
   },
   "dependencies": {
+    "babel-preset-expo": "^55.0.16",
     "expo": "~54.0.33",
     "expo-status-bar": "~3.0.9",
     "nativewind": "^4.2.3",
