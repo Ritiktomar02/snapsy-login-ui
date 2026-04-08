@@ -88,7 +88,6 @@ export default function LoginScreen() {
             ) : null}
           </View>
 
-          {/* Password */}
           <View className="mb-5">
             <Text className="text-sm font-semibold text-gray-700 mb-2">
               Password
@@ -124,14 +123,12 @@ export default function LoginScreen() {
             ) : null}
           </View>
 
-          {/* Forgot Password */}
           <TouchableOpacity className="self-end mb-7">
             <Text className="text-sm font-medium text-blue-500">
               Forgot Password?
             </Text>
           </TouchableOpacity>
 
-          {/* Login Button */}
           <TouchableOpacity
             className={`rounded-xl py-4 items-center mb-6 ${
               isDisabled ? "bg-blue-300" : "bg-blue-500"
