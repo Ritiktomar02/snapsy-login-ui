@@ -62,4 +62,3 @@ Scan the QR code with Expo Go app to preview on your phone.
 - **React Native** - Mobile UI framework
 - **Expo** - Development platform and tooling
 - **NativeWind v4** - Tailwind CSS for React Native
-- **No external UI component libraries** - Built from scratch
